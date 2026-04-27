@@ -44,7 +44,6 @@ const included = [
 
 function ProductPage() {
   const { product } = Route.useLoaderData();
-  const [playing, setPlaying] = useState(false);
   const related = products.filter((p) => p.id !== product.id).slice(0, 4);
 
   return (
@@ -52,25 +51,12 @@ function ProductPage() {
       <Header />
 
       <section className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-12">
           <div className="space-y-6">
             <div className="relative aspect-square rounded-2xl overflow-hidden shadow-elegant">
               <img src={product.cover} alt={product.title} width={800} height={800} className="h-full w-full object-cover" />
-              <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-background/95 to-transparent">
-                <div className="flex items-center gap-4">
-                  <button
-                    onClick={() => setPlaying(!playing)}
-                    className="h-14 w-14 rounded-full bg-gradient-gold text-primary-foreground flex items-center justify-center shadow-gold hover:shadow-glow transition-all"
-                  >
-                    {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 fill-current ml-0.5" />}
-                  </button>
-                  <div className="flex-1">
-                    <Waveform bars={40} />
-                  </div>
-                  <span className="font-mono text-xs text-gold">{product.duration}</span>
-                </div>
-              </div>
             </div>
+            <StemPlayer songKey={product.key} bpm={product.bpm} />
           </div>
 
           <div className="space-y-8">

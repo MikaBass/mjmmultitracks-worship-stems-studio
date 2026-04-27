@@ -43,12 +43,12 @@
 :root {
   --radius: 0.5rem;
 
-  /* Deep midnight base */
-  --background: oklch(0.14 0.02 260);
-  --foreground: oklch(0.96 0.01 90);
+  /* Deep midnight blue base */
+  --background: oklch(0.12 0.03 250);
+  --foreground: oklch(0.97 0.01 240);
 
-  --surface: oklch(0.18 0.025 260);
-  --surface-elevated: oklch(0.22 0.03 260);
+  --surface: oklch(0.17 0.035 250);
+  --surface-elevated: oklch(0.22 0.04 250);
 
   --card: oklch(0.18 0.025 260);
   --card-foreground: oklch(0.96 0.01 90);

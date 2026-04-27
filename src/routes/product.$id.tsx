@@ -2,10 +2,9 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
-import { Waveform } from "@/components/Waveform";
+import { StemPlayer } from "@/components/StemPlayer";
 import { products } from "@/lib/products";
-import { Check, Download, Heart, Pause, Play, ShoppingBag } from "lucide-react";
-import { useState } from "react";
+import { Check, Download, Heart, ShoppingBag } from "lucide-react";
 
 export const Route = createFileRoute("/product/$id")({
   loader: ({ params }) => {

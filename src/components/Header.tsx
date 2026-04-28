@@ -37,9 +37,9 @@ export function Header() {
             <button className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:text-gold hover:bg-surface transition-colors">
               <Heart className="h-4 w-4" />
             </button>
-            <button className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:text-gold hover:bg-surface transition-colors">
+            <Link to="/auth" className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:text-gold hover:bg-surface transition-colors" aria-label="Account">
               <User className="h-4 w-4" />
-            </button>
+            </Link>
             <button className="h-9 px-3 inline-flex items-center gap-1.5 rounded-md hover:bg-surface text-foreground transition-colors text-sm">
               <ShoppingBag className="h-4 w-4 text-gold" />
               <span className="font-medium">0</span>

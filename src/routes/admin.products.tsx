@@ -242,7 +242,40 @@ function ProductsAdmin() {
             </Button>
           </DialogContent>
         </Dialog>
-      </div>
+              </div>
+
+              <div className="col-span-2 border-t border-border/40 pt-4 mt-2">
+                <h3 className="text-sm font-bold mb-1 flex items-center gap-2">
+                  <FileText className="h-4 w-4 text-gold" /> Entrega ao cliente
+                </h3>
+                <p className="text-xs text-muted-foreground mb-3">
+                  O cliente recebe um PDF após a compra. Dentro do PDF inclua o link do Google Drive com os arquivos pesados.
+                </p>
+              </div>
+
+              <div className="col-span-2">
+                <Label className="flex items-center gap-2">
+                  <ExternalLink className="h-3.5 w-3.5" /> Link do Google Drive (referência interna)
+                </Label>
+                <Input
+                  placeholder="https://drive.google.com/..."
+                  value={edit.drive_url ?? ""}
+                  onChange={(e) => setEdit({ ...edit, drive_url: e.target.value })}
+                />
+              </div>
+
+              <div className="col-span-2">
+                <Label>PDF de entrega (com link do Drive dentro)</Label>
+                <input ref={pdfRef} type="file" accept="application/pdf" onChange={handlePdfUpload} className="hidden" />
+                <Button type="button" variant="outline" onClick={() => pdfRef.current?.click()} className="w-full">
+                  <FileText className="h-4 w-4" /> {edit.delivery_pdf_path ? "Trocar PDF" : "Enviar PDF"}
+                </Button>
+                {edit.delivery_pdf_path && (
+                  <p className="text-xs mt-2 text-green-400 flex items-center gap-1">
+                    <FileText className="h-3 w-3" /> PDF anexado
+                  </p>
+                )}
+              </div>
 
       <div className="grid gap-3">
         {items.length === 0 && (

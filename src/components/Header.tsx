@@ -9,6 +9,7 @@ const nav = [
   { to: "/vote", label: "Vote" },
   { to: "/services", label: "Services" },
   { to: "/about", label: "About" },
+  { to: "/support", label: "Suporte" },
 ] as const;
 
 export function Header() {

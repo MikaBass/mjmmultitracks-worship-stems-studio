@@ -7,6 +7,7 @@ import {
   ShoppingBag,
   Users,
   Vote,
+  MessageCircle,
   Image as ImageIcon,
   LogOut,
   Loader2,
@@ -20,6 +21,7 @@ const items = [
   { to: "/admin/orders", label: "Pedidos", icon: ShoppingBag },
   { to: "/admin/users", label: "Usuários", icon: Users },
   { to: "/admin/votes", label: "Votação", icon: Vote },
+  { to: "/admin/support", label: "Atendimento", icon: MessageCircle },
   { to: "/admin/content", label: "Conteúdo", icon: ImageIcon },
 ];
 

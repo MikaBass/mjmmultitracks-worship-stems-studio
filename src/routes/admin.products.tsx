@@ -24,6 +24,8 @@ type Product = {
   language: string | null;
   cover_url: string | null;
   preview_url: string | null;
+  drive_url: string | null;
+  delivery_pdf_path: string | null;
   tags: string[];
   status: string;
   featured: boolean;

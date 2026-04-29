@@ -7,6 +7,7 @@ import {
   ShoppingBag,
   Users,
   Vote,
+  MessageCircle,
   Image as ImageIcon,
   LogOut,
   Loader2,

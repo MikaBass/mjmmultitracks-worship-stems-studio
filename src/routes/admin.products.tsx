@@ -232,17 +232,6 @@ function ProductsAdmin() {
                 </Button>
                 {edit.preview_url && <p className="text-xs mt-2 truncate text-muted-foreground">{edit.preview_url}</p>}
               </div>
-              <label className="col-span-2 flex items-center gap-2">
-                <input type="checkbox" checked={!!edit.featured} onChange={(e) => setEdit({ ...edit, featured: e.target.checked })} />
-                <span className="text-sm">Destaque na home</span>
-              </label>
-            </div>
-            <Button onClick={save} disabled={busy} className="w-full">
-              {busy ? "Salvando..." : "Salvar"}
-            </Button>
-          </DialogContent>
-        </Dialog>
-              </div>
 
               <div className="col-span-2 border-t border-border/40 pt-4 mt-2">
                 <h3 className="text-sm font-bold mb-1 flex items-center gap-2">
@@ -276,6 +265,18 @@ function ProductsAdmin() {
                   </p>
                 )}
               </div>
+
+              <label className="col-span-2 flex items-center gap-2">
+                <input type="checkbox" checked={!!edit.featured} onChange={(e) => setEdit({ ...edit, featured: e.target.checked })} />
+                <span className="text-sm">Destaque na home</span>
+              </label>
+            </div>
+            <Button onClick={save} disabled={busy} className="w-full">
+              {busy ? "Salvando..." : "Salvar"}
+            </Button>
+          </DialogContent>
+        </Dialog>
+      </div>
 
       <div className="grid gap-3">
         {items.length === 0 && (

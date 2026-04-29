@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Plus, Pencil, Trash2, Upload, Music } from "lucide-react";
+import { Plus, Pencil, Trash2, Upload, Music, FileText, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 
 type Product = {
@@ -24,6 +24,8 @@ type Product = {
   language: string | null;
   cover_url: string | null;
   preview_url: string | null;
+  drive_url: string | null;
+  delivery_pdf_path: string | null;
   tags: string[];
   status: string;
   featured: boolean;
@@ -55,6 +57,7 @@ function ProductsAdmin() {
   const [busy, setBusy] = useState(false);
   const coverRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLInputElement>(null);
+  const pdfRef = useRef<HTMLInputElement>(null);
 
   const load = async () => {
     const { data } = await supabase.from("products").select("*").order("created_at", { ascending: false });
@@ -118,6 +121,24 @@ function ProductsAdmin() {
       const url = await upload(f, bucket);
       setEdit((p) => ({ ...p, [bucket === "covers" ? "cover_url" : "preview_url"]: url }));
       toast.success("Upload concluído");
+    } catch (err: any) {
+      toast.error(err.message);
+    }
+  };
+
+  const handlePdfUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    if (f.type !== "application/pdf") return toast.error("Envie um arquivo PDF");
+    try {
+      const path = `${crypto.randomUUID()}.pdf`;
+      const { error } = await supabase.storage.from("deliverables").upload(path, f, {
+        upsert: false,
+        contentType: "application/pdf",
+      });
+      if (error) throw error;
+      setEdit((p) => ({ ...p, delivery_pdf_path: path }));
+      toast.success("PDF de entrega enviado");
     } catch (err: any) {
       toast.error(err.message);
     }
@@ -211,6 +232,40 @@ function ProductsAdmin() {
                 </Button>
                 {edit.preview_url && <p className="text-xs mt-2 truncate text-muted-foreground">{edit.preview_url}</p>}
               </div>
+
+              <div className="col-span-2 border-t border-border/40 pt-4 mt-2">
+                <h3 className="text-sm font-bold mb-1 flex items-center gap-2">
+                  <FileText className="h-4 w-4 text-gold" /> Entrega ao cliente
+                </h3>
+                <p className="text-xs text-muted-foreground mb-3">
+                  O cliente recebe um PDF após a compra. Dentro do PDF inclua o link do Google Drive com os arquivos pesados.
+                </p>
+              </div>
+
+              <div className="col-span-2">
+                <Label className="flex items-center gap-2">
+                  <ExternalLink className="h-3.5 w-3.5" /> Link do Google Drive (referência interna)
+                </Label>
+                <Input
+                  placeholder="https://drive.google.com/..."
+                  value={edit.drive_url ?? ""}
+                  onChange={(e) => setEdit({ ...edit, drive_url: e.target.value })}
+                />
+              </div>
+
+              <div className="col-span-2">
+                <Label>PDF de entrega (com link do Drive dentro)</Label>
+                <input ref={pdfRef} type="file" accept="application/pdf" onChange={handlePdfUpload} className="hidden" />
+                <Button type="button" variant="outline" onClick={() => pdfRef.current?.click()} className="w-full">
+                  <FileText className="h-4 w-4" /> {edit.delivery_pdf_path ? "Trocar PDF" : "Enviar PDF"}
+                </Button>
+                {edit.delivery_pdf_path && (
+                  <p className="text-xs mt-2 text-green-400 flex items-center gap-1">
+                    <FileText className="h-3 w-3" /> PDF anexado
+                  </p>
+                )}
+              </div>
+
               <label className="col-span-2 flex items-center gap-2">
                 <input type="checkbox" checked={!!edit.featured} onChange={(e) => setEdit({ ...edit, featured: e.target.checked })} />
                 <span className="text-sm">Destaque na home</span>

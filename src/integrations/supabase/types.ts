@@ -86,7 +86,9 @@ export type Database = {
           bpm: number | null
           cover_url: string | null
           created_at: string
+          delivery_pdf_path: string | null
           description: string | null
+          drive_url: string | null
           duration: string | null
           featured: boolean
           genre: string | null
@@ -106,7 +108,9 @@ export type Database = {
           bpm?: number | null
           cover_url?: string | null
           created_at?: string
+          delivery_pdf_path?: string | null
           description?: string | null
+          drive_url?: string | null
           duration?: string | null
           featured?: boolean
           genre?: string | null
@@ -126,7 +130,9 @@ export type Database = {
           bpm?: number | null
           cover_url?: string | null
           created_at?: string
+          delivery_pdf_path?: string | null
           description?: string | null
+          drive_url?: string | null
           duration?: string | null
           featured?: boolean
           genre?: string | null

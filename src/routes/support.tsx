@@ -175,16 +175,15 @@ function GuestForm() {
       setSending(false);
       return toast.error(error?.message ?? "Erro");
     }
-    // Note: guest can't insert messages due to RLS. We embed initial message in subject/category.
-    // To capture the message, store it as an admin-readable initial message via service role would be needed.
-    // Workaround: include message inside the subject field is bad. Instead, append to subject? We'll store it via a public RPC alternative — for now, append it as a "(sem login)" message via admin webhook later.
-    // Simplest acceptable: store the message text in the ticket itself via an initial field. We don't have that column, so prepend in subject is ugly.
-    // Pragmatic fix: insert the body using sender_id = null with a permissive policy. But our policy requires sender_id = auth.uid(). So we need a workaround.
-    // For now, store the initial message in the subject prefix. We'll improve later with an edge function.
-    await supabase.from("support_tickets").update({
-      subject: `${subject.trim()}\n\n${message.trim()}`.slice(0, 500),
-    }).eq("id", ticket.id);
+    const { error: mErr } = await supabase.from("support_messages").insert({
+      ticket_id: ticket.id,
+      sender_id: null,
+      sender_role: "customer",
+      sender_name: name.trim() || email.trim(),
+      message: message.trim(),
+    });
     setSending(false);
+    if (mErr) return toast.error(mErr.message);
     setDone(true);
     toast.success("Ticket enviado! Responderemos por e-mail.");
   }

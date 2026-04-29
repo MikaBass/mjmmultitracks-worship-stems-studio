@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Plus, Pencil, Trash2, Upload, Music } from "lucide-react";
+import { Plus, Pencil, Trash2, Upload, Music, FileText, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 
 type Product = {

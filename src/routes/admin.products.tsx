@@ -126,6 +126,24 @@ function ProductsAdmin() {
     }
   };
 
+  const handlePdfUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    if (f.type !== "application/pdf") return toast.error("Envie um arquivo PDF");
+    try {
+      const path = `${crypto.randomUUID()}.pdf`;
+      const { error } = await supabase.storage.from("deliverables").upload(path, f, {
+        upsert: false,
+        contentType: "application/pdf",
+      });
+      if (error) throw error;
+      setEdit((p) => ({ ...p, delivery_pdf_path: path }));
+      toast.success("PDF de entrega enviado");
+    } catch (err: any) {
+      toast.error(err.message);
+    }
+  };
+
   return (
     <div className="p-8">
       <div className="flex items-center justify-between mb-6">
